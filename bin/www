@@ -3,9 +3,6 @@
 /**
  * Module dependencies.
  */
-
-require('dotenv').config();  
-
 var app = require('../app');
 var debug = require('debug')('my-mvc-app:server');
 var http = require('http');
@@ -16,18 +13,16 @@ const mongoose = require("mongoose");
  * Get port from environment and store in Express.
  */
 
+const uri = "mongodb+srv://drugAdmin:Drug1234@cluster0.lfbd1b3.mongodb.net/?appName=Cluster0";
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log(" MongoDB connected"))
-  .catch((err) => console.log(" Mongo Error:", err));
-
-
+mongoose.connect(uri)  // ✅ options removed
+  .then(() => console.log("MongoDB connected"))
+  .catch((err) => console.log("MongoDB connection error:", err));
 
 var port = normalizePort(process.env.PORT || '3000');
 app.set('port', port);
-/**
- * Create HTTP server.
- */
+ 
+ 
 
 var server = http.createServer(app);
 

@@ -9,9 +9,8 @@ var usersRouter = require('./routes/users');
 
 var app = express();
 const cors = require('cors');
-app.use(cors({
-  origin: 'https://druginformation.netlify.app'
-}));
+
+app.use(cors());
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
